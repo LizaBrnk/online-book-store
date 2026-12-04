@@ -3,16 +3,32 @@ package com.example.onlinebookstore.repository;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import com.example.onlinebookstore.model.Book;
+import com.example.onlinebookstore.repository.impl.BookRepositoryImpl;
 import java.math.BigDecimal;
 import java.util.List;
+import com.example.onlinebookstore.service.impl.BookServiceImpl;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 @DataJpaTest
+@Import({
+        BookRepositoryImpl.class,
+        BookServiceImpl.class
+})
 class BookRepositoryTest {
     @Autowired
     private BookRepository bookRepository;
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+    @BeforeEach
+    void clearDatabase() {
+        jdbcTemplate.update("DELETE FROM books");
+    }
 
     @Test
     void save_shouldSaveBook() {
